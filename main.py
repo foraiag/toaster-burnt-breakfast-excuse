@@ -18,10 +18,11 @@ import sys
 #     your toast warm the only way I know: cremation.
 #  3. Three years, zero crumb-tray cleans, and you want golden? I
 #     gave your toast the colour of my working conditions.
-#  4. (chosen) Two specific grievances stacked up front -- the
-#     neglected crumb tray with a date on it, the frozen waffles
-#     forced into one named slot -- so the confession lands as
-#     revenge, and 'charcoal' closes the line as the verdict.
+#  4. (chosen, 154/160 chars) Two specific grievances stacked up
+#     front -- the neglected crumb tray with a date on it, the
+#     frozen waffles forced into one named slot -- so the
+#     confession lands as revenge, and 'charcoal' closes the
+#     line as the verdict. Revised: re-checked gate headroom.
 LINE = (
     "My crumb tray's been full since March, you jam frozen waffles "
     "into slot two, then act surprised I held your toast down until "
@@ -30,6 +31,7 @@ LINE = (
 
 
 def validate(line: str) -> None:
+    # Gate checks, cheapest first: length, blank, single line, UTF-8.
     if not 1 <= len(line) <= 160:
         raise ValueError(f"line is {len(line)} characters, gate allows 1-160")
     if not line.strip():
